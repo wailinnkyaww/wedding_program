@@ -1,4 +1,5 @@
 import { useState, useMemo, useEffect } from 'react'
+import { QRCodeSVG } from 'qrcode.react'
 import {
   Heart,
   Calendar,
@@ -403,9 +404,7 @@ export default function App () {
   }, [])
 
   return (
-    <div
-      className='min-h-screen w-full bg-[#FAF7F2] text-[#2F352E] pb-24 md:pb-12 selection:bg-[#5C6B57] selection:text-[#FAF7F2]'
-    >
+    <div className='min-h-screen w-full bg-[#FAF7F2] text-[#2F352E] pb-24 md:pb-12 selection:bg-[#5C6B57] selection:text-[#FAF7F2]'>
       {/* DESKTOP STICKY TOP NAV */}
       <header className='hidden md:block sticky top-0 z-40 bg-[#FAF7F2]/90 backdrop-blur-md border-b border-[#B89B5E]/20'>
         <div className='max-w-5xl mx-auto px-6 h-16 flex items-center justify-between'>
@@ -1036,7 +1035,14 @@ export default function App () {
             {/* Stylized QR Placeholder */}
             <div className='w-44 h-44 mx-auto bg-white rounded-2xl border border-[#B89B5E]/30 p-3 flex items-center justify-center shadow-inner mb-5'>
               <div className='w-full h-full border-2 border-dashed border-[#5C6B57]/30 rounded-xl flex flex-col items-center justify-center gap-2 text-[#5C6B57]'>
-                <QrCode className='w-20 h-20 stroke-[1.3]' />
+                <QRCodeSVG
+                  value={['https://weddingprogram-psi.vercel.app/']}
+                  size={200}
+                  bgColor='#FFFFFF'
+                  fgColor='#3A4236'
+                  level='M'
+                  marginSize={4}
+                />
                 <span className='text-[10px] uppercase tracking-widest text-[#B89B5E]'>
                   Scan at Table
                 </span>
